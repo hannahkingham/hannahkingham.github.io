@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- =====================================================================
+     cabinet.html — the CABINET OF CURIOSITIES.
+
+     How it works:
+       • Each item is a "card" in the grid. Clicking a card opens a
+         pop-up showing that item's full details.
+       • Each card has a TYPE (quote, photo or found) which the filter
+         buttons use, and a catalogue INDEX like Q·001 that you write
+         yourself:   Q = quote,  P = photograph,  F = found thing.
+       • Every card has two parts:
+           1. the FRONT — what shows in the grid
+           2. <div class="details"> — hidden, shown only in the pop-up
+
+     TO ADD AN ITEM: copy one of the example blocks below (from
+     <article class="item" ...> down to its matching </article>), paste
+     it, and change the text. New items can go anywhere in the list.
+     ===================================================================== -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cabinet of Curiosities · Hannah Kingham</title>
+    <meta name="description" content="A collection of quotes, photographs and curious things.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ===== BANNER + NAVIGATION TABS (same on every page) ===== -->
+    <header class="site-header">
+        <nav class="nav-bar">
+            <a class="site-name" href="index.html">Hannah Kingham</a>
+            <ul class="nav-tabs">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="research.html">Research</a></li>
+                <li><a href="cv.html">CV</a></li>
+                <li><a href="cabinet.html" class="active">Cabinet of Curiosities</a></li>
+            </ul>
+        </nav>
+
+        <div class="banner-text">
+            <h1>Cabinet of Curiosities</h1>
+            <p><span class="todo">[Insert a line here about what this collection is]</span></p>
+        </div>
+
+        <svg class="ridge" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,60 L0,38 L120,22 L210,34 L330,8 L420,30 L520,18 L640,40 L760,14 L860,28 L980,6 L1090,32 L1200,20 L1320,36 L1440,24 L1440,60 Z"/>
+        </svg>
+    </header>
+
+
+    <main>
+        <section class="section">
+
+            <!-- FILTER BUTTONS
+                 data-filter must match the data-type on the items below.
+                 If you invent a new type (e.g. "book"), add a button here. -->
+            <div class="filters">
+                <button class="button active" data-filter="all">Everything</button>
+                <button class="button" data-filter="quote">Quotes</button>
+                <button class="button" data-filter="photo">Photographs</button>
+                <button class="button" data-filter="found">Found things</button>
+            </div>
+
+
+            <!-- ===========================================================
+                 THE CABINET — all the items live inside this <div>
+                 =========================================================== -->
+            <div class="cabinet">
+
+
+                <!-- ======== EXAMPLE: A QUOTE ======== copy from here ... -->
+                <article class="item" data-type="quote" tabindex="0">
+                    <!-- FRONT OF THE CARD -->
+                    <div class="card-body">
+                        <span class="item-index">Q·001</span>
+                        <h3>The mountains are calling</h3>
+                        <p class="preview">“The mountains are calling &amp; I must go…”</p>
+                    </div>
+
+                    <!-- HIDDEN DETAILS (shown in the pop-up) -->
+                    <div class="details">
+                        <span class="item-index">Q·001</span>
+                        <h3>The mountains are calling</h3>
+                        <blockquote>The mountains are calling &amp; I must go.</blockquote>
+                        <!-- Author — and the work it comes from -->
+                        <p class="source">— John Muir, <em>letter to his sister Sarah Muir Galloway</em> (1873)</p>
+                        <h4>My thoughts</h4>
+                        <p><span class="todo">[Insert a few sentences here about what this means to you]</span></p>
+                    </div>
+                </article>
+                <!-- ... to here -->
+
+
+                <!-- ======== EXAMPLE: A PHOTOGRAPH ======== -->
+                <article class="item" data-type="photo" tabindex="0">
+                    <!-- FRONT. To use a real photo: put it in assets/images/
+                         and replace the placeholder <div> line below with e.g.
+                         <img src="assets/images/my-photo.jpg" alt="Short description"> -->
+                    <div class="photo-placeholder">insert photo here</div>
+                    <div class="card-body">
+                        <span class="item-index">P·001</span>
+                        <h3><span class="todo">[Insert a title]</span></h3>
+                    </div>
+
+                    <div class="details">
+                        <span class="item-index">P·001</span>
+                        <h3><span class="todo">[Insert a title]</span></h3>
+                        <!-- Same photo again, shown large in the pop-up -->
+                        <div class="photo-placeholder">insert photo here</div>
+                        <p class="source"><span class="todo">[Where and when it was taken]</span></p>
+                        <h4>The story</h4>
+                        <p><span class="todo">[Insert a few sentences here]</span></p>
+                    </div>
+                </article>
+
+
+                <!-- ======== EXAMPLE: A FOUND THING ========
+                     For anything else: an object, a fact, a link, a sketch... -->
+                <article class="item" data-type="found" tabindex="0">
+                    <div class="card-body">
+                        <span class="item-index">F·001</span>
+                        <h3><span class="todo">[Insert a title]</span></h3>
+                        <p class="preview"><span class="todo">[One-line teaser shown on the card]</span></p>
+                    </div>
+
+                    <div class="details">
+                        <span class="item-index">F·001</span>
+                        <h3><span class="todo">[Insert a title]</span></h3>
+                        <h4>What it is</h4>
+                        <p><span class="todo">[Describe the thing here]</span></p>
+                        <h4>Why it's in the cabinet</h4>
+                        <p><span class="todo">[Insert your thoughts here]</span></p>
+                    </div>
+                </article>
+
+
+                <!-- A second empty quote, ready to fill in -->
+                <article class="item" data-type="quote" tabindex="0">
+                    <div class="card-body">
+                        <span class="item-index">Q·002</span>
+                        <h3><span class="todo">[Insert a title]</span></h3>
+                        <p class="preview"><span class="todo">[First few words of the quote…]</span></p>
+                    </div>
+
+                    <div class="details">
+                        <span class="item-index">Q·002</span>
+                        <h3><span class="todo">[Insert a title]</span></h3>
+                        <blockquote><span class="todo">[Insert the full quote here]</span></blockquote>
+                        <p class="source">— <span class="todo">[Author]</span>, <em><span class="todo">[Work]</span></em></p>
+                        <h4>My thoughts</h4>
+                        <p><span class="todo">[Insert a few sentences here]</span></p>
+                    </div>
+                </article>
+
+            </div>
+            <!-- end of the cabinet -->
+
+        </section>
+    </main>
+
+
+    <!-- THE POP-UP WINDOW. It starts empty — the script fills it with the
+         details of whichever card was clicked. No need to edit this. -->
+    <dialog class="item-dialog">
+        <button class="close" aria-label="Close">×</button>
+        <div class="dialog-inner">
+            <div class="dialog-content"></div>
+        </div>
+    </dialog>
+
+
+    <!-- ===== FOOTER (same on every page) ===== -->
+    <footer class="site-footer">
+        <div class="social">
+            <a href="https://www.linkedin.com/in/hannah-kingham-2b24552b6/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="https://github.com/hannahkingham" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="mailto:INSERT-EMAIL-HERE" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+        <p>© Hannah Kingham</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

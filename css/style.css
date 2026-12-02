@@ -1,0 +1,714 @@
+/* =====================================================================
+   style.css — ONE stylesheet shared by every page of the site.
+
+   How this file is organised (scroll down to find each part):
+     1. Colours & fonts  (change these to restyle the whole site at once)
+     2. Basic page setup
+     3. The banner / header with the navigation tabs
+     4. Shared building blocks (sections, headings, cards, buttons)
+     5. Home page — intro + timeline
+     6. Research page — interests, projects, publications
+     7. CV page — the PDF viewer
+     8. Cabinet of Curiosities — the grid, filters and pop-up
+     9. Footer
+    10. Small screens (phones)
+
+   Tip: anything between a slash-star and a star-slash (like this
+   whole block) is a comment. The browser ignores it, so you can
+   write notes to yourself anywhere.
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   1. COLOURS & FONTS
+   These are "variables". Change a value here and it changes everywhere
+   it is used. Colours are written as hex codes — search "hex colour
+   picker" online to find new ones.
+   --------------------------------------------------------------------- */
+:root {
+    --paper:        #f7f2e9;   /* warm cream page background            */
+    --paper-dark:   #efe7d8;   /* slightly darker cream for cards/boxes  */
+    --ink:          #2b2925;   /* main text colour (soft near-black)     */
+    --ink-soft:     #6b655b;   /* lighter text for dates, captions etc.  */
+    --forest:       #2f4a3a;   /* deep mountain green (banner, headings) */
+    --moss:         #7d9478;   /* lighter green for lines and details    */
+    --accent:       #b8693e;   /* warm terracotta for links & highlights */
+    --line:         #d9cfbd;   /* thin divider lines                     */
+
+    /* Fonts are loaded from Google Fonts in the <head> of each page. */
+    --font-heading: 'Fraunces', Georgia, serif;
+    --font-body:    'Source Serif 4', 'Palatino Linotype', Georgia, serif;
+
+    --max-width: 960px;        /* how wide the main text column can get  */
+    --radius: 6px;             /* how rounded the corners of boxes are   */
+}
+
+
+/* ---------------------------------------------------------------------
+   2. BASIC PAGE SETUP
+   --------------------------------------------------------------------- */
+* {
+    box-sizing: border-box;   /* makes widths behave predictably */
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 1.08rem;
+    line-height: 1.7;
+    /* Stack header, content and footer, and push the footer to the bottom */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;   /* main content fills the space so the footer sits at the bottom */
+}
+
+img {
+    max-width: 100%;   /* stops images from spilling off the page */
+    display: block;
+}
+
+a {
+    color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    color: var(--forest);
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--forest);
+}
+
+/* Anything you haven't filled in yet is wrapped in <span class="todo">.
+   It shows up highlighted so it's easy to spot. Once you replace the
+   text, delete the <span class="todo"> and </span> around it. */
+.todo {
+    background: #f3dfc4;
+    color: #8a4a22;
+    font-style: italic;
+    padding: 0 4px;
+    border-radius: 3px;
+}
+
+
+/* ---------------------------------------------------------------------
+   3. BANNER / HEADER WITH NAVIGATION TABS
+   The banner shows your mountain photo. Until you add a photo, a soft
+   green gradient is shown instead (the last line in background-image).
+
+   TO ADD YOUR PHOTO: put it in assets/images/ and call it banner.jpg
+   (or change the filename in the url(...) below).
+   --------------------------------------------------------------------- */
+.site-header {
+    position: relative;
+    color: #fff;
+    background-color: var(--forest);
+    background-image:
+        /* 1) dark see-through layer so the white text stays readable */
+        linear-gradient(to bottom, rgba(20, 30, 24, 0.55), rgba(20, 30, 24, 0.25)),
+        /* 2) YOUR PHOTO — change the filename here if needed */
+        url('../assets/images/banner.jpg'),
+        /* 3) fallback gradient, shown if the photo is missing */
+        linear-gradient(160deg, #6f8f86 0%, #3f5f52 45%, #2f4a3a 100%);
+    background-size: cover;
+    background-position: center 40%;   /* move the photo up/down: try 20% or 70% */
+    padding-bottom: 70px;              /* room for the mountain outline */
+}
+
+/* The mountain-ridge outline along the bottom edge of the banner.
+   It's a tiny SVG drawing in the HTML. Its colour matches the page. */
+.site-header .ridge {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 60px;
+    fill: var(--paper);
+}
+
+/* The top bar: your name on the left, the tabs on the right */
+.nav-bar {
+    max-width: var(--max-width);   /* lines up with the content below */
+    margin: 0 auto;
+    padding: 22px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.site-name {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: #fff;
+    text-decoration: none;
+    letter-spacing: 0.01em;
+}
+
+.site-name:hover {
+    color: #fff;
+}
+
+.nav-tabs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.nav-tabs a {
+    display: block;
+    padding: 6px 14px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 1rem;
+    border-radius: 999px;            /* pill shape */
+    border: 1px solid transparent;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.nav-tabs a:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+}
+
+/* The tab for the page you're on. Each page marks its own tab with
+   class="active" in the HTML. */
+.nav-tabs a.active {
+    border-color: rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* The big title text inside the banner */
+.banner-text {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 50px 28px 20px;
+}
+
+.banner-text h1 {
+    color: #fff;
+    font-size: clamp(2.2rem, 5vw, 3.4rem);   /* grows/shrinks with screen size */
+    margin: 0 0 8px;
+}
+
+.banner-text p {
+    margin: 0;
+    font-size: 1.15rem;
+    opacity: 0.92;
+    max-width: 600px;
+}
+
+/* The home page has a taller banner than the other pages */
+.site-header.tall .banner-text {
+    padding-top: 110px;
+    padding-bottom: 60px;
+}
+
+
+/* ---------------------------------------------------------------------
+   4. SHARED BUILDING BLOCKS
+   --------------------------------------------------------------------- */
+
+/* A "section" is a band of content with a heading. */
+.section {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 40px 28px;
+}
+
+/* Small label above a heading, e.g. "ABOUT" */
+.eyebrow {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 6px;
+}
+
+.section h2 {
+    font-size: 2rem;
+    margin: 0 0 20px;
+}
+
+/* A thin decorative line between sections */
+.divider {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    border: none;
+    border-top: 1px solid var(--line);
+}
+
+/* Buttons (used for "Download CV", filters, links on projects) */
+.button {
+    display: inline-block;
+    padding: 8px 18px;
+    border: 1px solid var(--forest);
+    border-radius: 999px;
+    color: var(--forest);
+    background: transparent;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.button:hover,
+.button.active {
+    background: var(--forest);
+    color: var(--paper);
+}
+
+
+/* ---------------------------------------------------------------------
+   5. HOME PAGE — INTRO + TIMELINE
+   --------------------------------------------------------------------- */
+
+/* Intro: photo of you on the left, text on the right */
+.intro {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.portrait {
+    width: 220px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: 0 10px 30px rgba(47, 74, 58, 0.15);
+}
+
+/* Shown instead of the portrait until you add a photo */
+.portrait-placeholder {
+    width: 220px;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radius);
+    background: var(--paper-dark);
+    border: 1px dashed var(--moss);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    padding: 20px;
+}
+
+/* The timeline: a vertical line with dots, one entry per dot */
+.timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+}
+
+/* the vertical line */
+.timeline::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 130px;
+    width: 1px;
+    background: var(--moss);
+}
+
+.timeline li {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 40px;
+    padding-bottom: 32px;
+    position: relative;
+}
+
+/* the dot */
+.timeline li::before {
+    content: '';
+    position: absolute;
+    left: 125px;
+    top: 9px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 2px solid var(--accent);
+}
+
+.timeline .when {
+    text-align: right;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    padding-top: 2px;
+}
+
+.timeline h3 {
+    margin: 0 0 4px;
+    font-size: 1.25rem;
+}
+
+.timeline .where {
+    margin: 0 0 6px;
+    color: var(--ink-soft);
+    font-style: italic;
+}
+
+.timeline p {
+    margin: 0;
+}
+
+
+/* ---------------------------------------------------------------------
+   6. RESEARCH PAGE
+   --------------------------------------------------------------------- */
+
+/* Little "tags" for your interests, e.g. [Quantum field theory] */
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 0;
+}
+
+.tags li {
+    background: var(--paper-dark);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px 14px;
+    font-size: 0.92rem;
+}
+
+/* One box per project */
+.project {
+    background: #fffdf8;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--moss);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-bottom: 24px;
+}
+
+.project h3 {
+    margin: 0 0 4px;
+    font-size: 1.35rem;
+}
+
+.project .meta {
+    margin: 0 0 14px;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+}
+
+.project .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+/* Publications list */
+.publications {
+    padding-left: 1.2em;
+}
+
+.publications li {
+    margin-bottom: 14px;
+}
+
+.publications .title {
+    font-weight: 600;
+}
+
+
+/* ---------------------------------------------------------------------
+   7. CV PAGE
+   --------------------------------------------------------------------- */
+.cv-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.cv-viewer {
+    width: 100%;
+    height: 85vh;              /* 85% of the screen height */
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #fff;
+}
+
+.cv-note {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+}
+
+
+/* ---------------------------------------------------------------------
+   8. CABINET OF CURIOSITIES
+   --------------------------------------------------------------------- */
+
+/* The row of filter buttons (All / Quotes / Photographs / ...) */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 30px;
+}
+
+/* The grid of items. "columns" makes a Pinterest-style layout where
+   items of different heights stack neatly. */
+.cabinet {
+    columns: 3 260px;   /* up to 3 columns, each at least 260px wide */
+    column-gap: 22px;
+}
+
+/* One item in the cabinet (it's a button so it can be clicked) */
+.item {
+    display: block;
+    width: 100%;
+    margin: 0 0 22px;
+    break-inside: avoid;        /* don't split a card across columns */
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    background: #fffdf8;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 0;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(47, 74, 58, 0.12);
+}
+
+.item[hidden] {
+    display: none;   /* used by the filter buttons to hide items */
+}
+
+.item .card-body {
+    padding: 18px 20px 20px;
+}
+
+/* The catalogue number, e.g. "Q·001" — styled like a museum label */
+.item-index {
+    display: inline-block;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    padding: 1px 7px;
+    margin-bottom: 10px;
+}
+
+.item h3 {
+    margin: 0 0 8px;
+    font-size: 1.2rem;
+}
+
+/* The short preview of a quote shown on the card */
+.item .preview {
+    margin: 0;
+    font-style: italic;
+    color: var(--ink-soft);
+}
+
+/* Photos on cards */
+.item img,
+.photo-placeholder {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.photo-placeholder {
+    background: linear-gradient(160deg, #c9d3c2, #9fb19a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-style: italic;
+}
+
+/* The hidden "full details" of each item. It is NOT shown on the card;
+   the script copies it into the pop-up when the card is clicked. */
+.item .details {
+    display: none;
+}
+
+/* ---- The pop-up window (a <dialog>) ---- */
+.item-dialog {
+    width: min(680px, 92vw);
+    max-height: 88vh;
+    border: none;
+    border-radius: var(--radius);
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+
+.item-dialog::backdrop {
+    background: rgba(30, 38, 33, 0.6);   /* darkens the page behind */
+}
+
+.item-dialog .dialog-inner {
+    padding: 36px 40px 40px;
+}
+
+.item-dialog .close {
+    position: sticky;
+    top: 0;
+    float: right;
+    margin: 12px 12px 0 0;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--ink);
+}
+
+.item-dialog h3 {
+    font-size: 1.7rem;
+    margin: 0 0 20px;
+}
+
+.item-dialog blockquote {
+    margin: 0 0 12px;
+    padding-left: 20px;
+    border-left: 3px solid var(--accent);
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    line-height: 1.5;
+}
+
+.item-dialog .source {
+    color: var(--ink-soft);
+    margin: 0 0 24px;
+}
+
+.item-dialog .details img {
+    width: 100%;
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+}
+
+.item-dialog h4 {
+    font-size: 0.8rem;
+    font-family: var(--font-body);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 20px 0 6px;
+}
+
+
+/* ---------------------------------------------------------------------
+   9. FOOTER
+   --------------------------------------------------------------------- */
+.site-footer {
+    margin-top: 40px;
+    padding: 30px 28px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+}
+
+.site-footer .social {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 8px;
+    font-size: 1.3rem;
+}
+
+.site-footer .social a {
+    color: var(--forest);
+}
+
+.site-footer .social a:hover {
+    color: var(--accent);
+}
+
+
+/* ---------------------------------------------------------------------
+   10. SMALL SCREENS (phones)
+   Rules inside here only apply when the screen is narrower than 700px.
+   --------------------------------------------------------------------- */
+@media (max-width: 700px) {
+    .nav-bar {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .nav-tabs {
+        justify-content: center;
+    }
+
+    .site-header.tall .banner-text {
+        padding-top: 50px;
+    }
+
+    /* Intro: stack photo above text */
+    .intro {
+        grid-template-columns: 1fr;
+    }
+
+    .portrait,
+    .portrait-placeholder {
+        width: 160px;
+    }
+
+    /* Timeline: put the date above the entry instead of beside it */
+    .timeline::before {
+        left: 5px;
+    }
+
+    .timeline li {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding-left: 30px;
+    }
+
+    .timeline li::before {
+        left: 0;
+    }
+
+    .timeline .when {
+        text-align: left;
+    }
+
+    .item-dialog .dialog-inner {
+        padding: 24px;
+    }
+}

@@ -1,60 +1,163 @@
 <!DOCTYPE html>
 <html lang="en">
+<!-- =====================================================================
+     index.html — the HOME page (works as your "About" page too).
+     This file MUST be called index.html: it's the page people see when
+     they visit https://hannahkingham.github.io/
+
+     Look for text highlighted like  [Insert ... here]  — those are the
+     spots waiting for your own words. See HOW-TO-EDIT.md for help.
+     ===================================================================== -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hannah Kingham Home Page</title>
-    <link rel="stylesheet" href="stylesheets/index_style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <!-- The text shown in the browser tab -->
+    <title>Hannah Kingham</title>
+
+    <!-- A short description shown by Google in search results -->
+    <meta name="description" content="Hannah Kingham — theoretical physics, research and curiosities.">
+
+    <!-- Fonts (from Google Fonts) and icons (from Font Awesome) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- The site's own stylesheet (all the colours and layout) -->
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-    <header>
-        <nav>
-            <ul>
-                <li><a href="">Home</a></li>
-                <li><a href="pages/projects.html">Projects</a></li>
-                <li><a href="pages/cv.html">CV</a></li>
-                <li><a href="pages/about.html">About </a></li>
+
+    <!-- =================================================================
+         BANNER + NAVIGATION TABS
+         This block is repeated at the top of every page. If you add or
+         rename a tab, change it on ALL FOUR pages.
+         The tab for the current page has class="active".
+         "tall" makes this banner bigger than on the other pages.
+         ================================================================= -->
+    <header class="site-header tall">
+        <nav class="nav-bar">
+            <a class="site-name" href="index.html">Hannah Kingham</a>
+            <ul class="nav-tabs">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="research.html">Research</a></li>
+                <li><a href="cv.html">CV</a></li>
+                <li><a href="cabinet.html">Cabinet of Curiosities</a></li>
             </ul>
-            <h1>Hannah Kingham</h1>
         </nav>
+
+        <div class="banner-text">
+            <h1>Hello, I'm Hannah.</h1>
+            <!-- One-line tagline under your name -->
+            <p>Theoretical physics student at the University of Edinburgh. <span class="todo">[Insert a short tagline here, or delete this]</span></p>
+        </div>
+
+        <!-- Mountain-ridge outline along the bottom of the banner (decoration) -->
+        <svg class="ridge" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,60 L0,38 L120,22 L210,34 L330,8 L420,30 L520,18 L640,40 L760,14 L860,28 L980,6 L1090,32 L1200,20 L1320,36 L1440,24 L1440,60 Z"/>
+        </svg>
     </header>
 
 
-    <section id="homeText">
-        <p>
-            Hello! I am Hannah Kingham, a 5th year MPhys Theoretical Physics student at the University of Edinburgh. 
-    </section>
+    <main>
+
+        <!-- =============================================================
+             ABOUT ME
+             ============================================================= -->
+        <section class="section">
+            <div class="intro">
+
+                <!-- YOUR PHOTO:
+                     1. Put a photo of yourself in assets/images/ (e.g. me.jpg)
+                     2. Delete the <div class="portrait-placeholder">...</div> line below
+                     3. On the <img> line below, delete the comment markers at
+                        its start and end so the photo shows up.
+                -->
+                <div class="portrait-placeholder">Insert a photo of yourself here</div>
+                <!-- <img class="portrait" src="assets/images/me.jpg" alt="Photo of Hannah Kingham"> -->
+
+                <div>
+                    <p class="eyebrow">About</p>
+                    <h2>A little about me</h2>
+
+                    <!-- Each <p> ... </p> is one paragraph. Add or remove as you like. -->
+                    <p>
+                        I am a fifth-year MPhys Theoretical Physics student at the University of Edinburgh.
+                        <span class="todo">[Insert a few sentences about what you study and what draws you to it]</span>
+                    </p>
+                    <p>
+                        <span class="todo">[Insert a paragraph about you beyond research — the mountains, hobbies, anything you'd like people to know]</span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <hr class="divider">
 
 
-    <section class="banner" id="projectsBanner">
-        <a href="pages/projects.html">
-            <h2>RESEARCH PROJECTS</h2>
-            <p>Click here to view my recent research projects</p>
-        </a>
-    </section>
+        <!-- =============================================================
+             TIMELINE
+             Each <li> ... </li> block is one entry.
+             To add an entry: copy a whole block (from <li> to </li>),
+             paste it where you want it, and change the text.
+             Newest at the top usually reads best.
+             ============================================================= -->
+        <section class="section">
+            <p class="eyebrow">Path so far</p>
+            <h2>Timeline</h2>
 
-    <section class="banner" id="cvBanner">
-        <a href="pages/cv.html">
-            <h2>CV</h2>
-            <p>Click here to view and download my CV</p>
-        </a>
-    </section>
+            <ol class="timeline">
 
-    <section class="banner" id="aboutBanner">
-        <a href="pages/about.html">
-            <h2>ABOUT ME</h2>
-            <p></p>
-        </a>
-    </section>
+                <!-- ENTRY: copy from here ... -->
+                <li>
+                    <div class="when"><span class="todo">[Year]</span></div>
+                    <div>
+                        <h3><span class="todo">[Insert next step, e.g. a PhD or job]</span></h3>
+                        <p class="where"><span class="todo">[Place]</span></p>
+                        <p><span class="todo">[Insert one or two sentences here]</span></p>
+                    </div>
+                </li>
+                <!-- ... to here -->
 
-    <footer>
-        <div class="social-links">
-            <a href="https://www.linkedin.com/in/hannah-kingham-2b24552b6/" class="fa fa-linkedin"></a>
-            <a href="https://github.com" class="fa fa-github"></a>
+                <li>
+                    <div class="when">2021 – 2026</div>
+                    <div>
+                        <h3>MPhys Theoretical Physics</h3>
+                        <p class="where">University of Edinburgh, Scotland</p>
+                        <p><span class="todo">[Insert one or two sentences about your degree, e.g. your Master's project]</span></p>
+                    </div>
+                </li>
+
+                <li>
+                    <div class="when"><span class="todo">[Year]</span></div>
+                    <div>
+                        <h3><span class="todo">[Insert a research placement, summer project, etc.]</span></h3>
+                        <p class="where"><span class="todo">[Place]</span></p>
+                        <p><span class="todo">[Insert one or two sentences here]</span></p>
+                    </div>
+                </li>
+
+            </ol>
+        </section>
+
+    </main>
+
+
+    <!-- =================================================================
+         FOOTER (repeated on every page)
+         ================================================================= -->
+    <footer class="site-footer">
+        <div class="social">
+            <a href="https://www.linkedin.com/in/hannah-kingham-2b24552b6/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="https://github.com/hannahkingham" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <!-- Replace the address after "mailto:" with your email, or delete this line -->
+            <a href="mailto:INSERT-EMAIL-HERE" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
         </div>
+        <p>© Hannah Kingham</p>
     </footer>
+
+    <script src="js/main.js"></script>
 </body>
 </html>
-
