@@ -123,18 +123,35 @@ h1, h2, h3, h4 {
         linear-gradient(160deg, #6f8f86 0%, #3f5f52 45%, #2f4a3a 100%);
     background-size: cover;
     background-position: center 40%;   /* move the photo up/down: try 20% or 70% */
-    padding-bottom: 70px;              /* room for the mountain outline */
+    padding-bottom: 40px;
+
+    /* The straight orange line along the bottom of the banner.
+       Change 3px to make it thicker or thinner. */
+    border-bottom: 3px solid var(--accent);
 }
 
-/* The mountain-ridge outline along the bottom edge of the banner.
-   It's a tiny SVG drawing in the HTML. Its colour matches the page. */
-.site-header .ridge {
+/* The Feynman diagram (photon emission) on the Research page.
+   It's a small drawing (SVG) sitting on top of the orange line.
+   - "right" moves it left/right: bigger % = further left
+   - "width"/"height" change its size (keep them in proportion, 5 : 2) */
+.site-header .feynman {
     position: absolute;
-    left: 0;
-    bottom: -1px;
-    width: 100%;
-    height: 60px;
-    fill: var(--paper);
+    right: 12%;
+    bottom: -3px;        /* lines the drawing up with the orange line */
+    width: 200px;
+    height: 80px;
+    overflow: visible;
+}
+
+.site-header .feynman path {
+    fill: none;
+    stroke: var(--accent);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.site-header .feynman circle {
+    fill: var(--accent);   /* the dot where the photon is emitted (the vertex) */
 }
 
 /* The top bar: your name on the left, the tabs on the right */
