@@ -35,10 +35,24 @@
         <div class="banner-text">
             <h1>Research</h1>
         </div>
-
-        <svg class="ridge" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0,60 L0,38 L120,22 L210,34 L330,8 L420,30 L520,18 L640,40 L760,14 L860,28 L980,6 L1090,32 L1200,20 L1320,36 L1440,24 L1440,60 Z"/>
+         <!-- FEYNMAN DIAGRAM: photon emission off the orange line.
+             The orange line itself is the electron; the arrows show which
+             way it travels, the dot is the vertex and the wiggle is the
+             photon. Hovering over it shows the text in <title>.
+             Size and position are set in css/style.css (search "feynman"). -->
+        <svg class="feynman" viewBox="0 0 200 80" role="img">
+            <title>Photon emission: e⁻ → e⁻ γ</title>
+            <!-- arrows on the electron line (left and right of the vertex) -->
+            <path d="M14,72.5 L22,78.5 L14,84.5" stroke-width="2.5"/>
+            <path d="M164,72.5 L172,78.5 L164,84.5" stroke-width="2.5"/>
+            <!-- the photon: a wavy line leaving the vertex up and to the right -->
+            <path transform="translate(80,78.5) rotate(-50)" d="M0,0 q4,-6 8,0 t8,0 t8,0 t8,0 t8,0 t8,0 t8,0 t8,0" stroke-width="2"/>
+            <!-- the vertex -->
+            <circle cx="80" cy="78.5" r="4.5"/>
         </svg>
+        <!--<svg class="ridge" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,60 L0,38 L120,22 L210,34 L330,8 L420,30 L520,18 L640,40 L760,14 L860,28 L980,6 L1090,32 L1200,20 L1320,36 L1440,24 L1440,60 Z"/>
+        </svg>-->
     </header>
 
 
