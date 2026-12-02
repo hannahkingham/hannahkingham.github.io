@@ -127,7 +127,7 @@ h1, h2, h3, h4 {
 
     /* The straight orange line along the bottom of the banner.
        Change 3px to make it thicker or thinner. */
-    border-bottom: 3px solid var(--accent);
+    border-bottom: 5px solid var(--accent);
 }
 
 /* The Feynman diagram (photon emission) on the Research page.
